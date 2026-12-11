@@ -1,4 +1,8 @@
+[English](../en/design.md) | 简体中文
+
 # 设计说明
+
+本文说明 netns-r 的内部结构。日常命令见[使用指南](usage.md)，尚未修复的问题见[已知问题](known-issues.md)。
 
 ## 目标与范围
 
@@ -8,18 +12,24 @@
 
 ```text
 netns-r/
-├── README.md                 # 项目入口
-├── Cargo.toml / Cargo.lock   # 包定义和依赖锁定
-├── Makefile                  # 构建和检查快捷入口
-├── .dockerignore             # 根目录构建上下文的排除规则
-├── docker/                   # arm64 / x86_64 构建与运行镜像
+├── README.md                        # 项目入口（简体中文）
+├── README.en.md                     # 英文 README
+├── CODEBUDDY.md                     # CodeBuddy 编码代理的工作指引
+├── LICENSE                          # MIT 许可证
+├── Cargo.toml / Cargo.lock          # 包定义和依赖锁定
+├── Makefile                         # 构建和检查快捷入口
+├── .dockerignore                    # 根目录构建上下文的排除规则
+├── docker/                          # arm64 / x86_64 构建与运行镜像
 ├── conf/
-│   ├── config.example.simple.yaml  # 最小 veth 示例
-│   ├── config.example.full.yaml    # 带注释的完整示例（raw-dev、多命名空间）
-│   └── config.yaml           # 本地配置，Git 忽略
-├── docs/                     # 使用、设计、测试、历史和待办
-├── src/                      # Rust 实现
-└── tests/integration.rs      # 基础集成测试
+│   ├── config.example.simple.yaml   # 最小 veth 示例
+│   ├── config.example.full.yaml     # 带注释的完整示例（raw-dev、多命名空间）
+│   └── config.yaml                  # 本地配置，Git 忽略
+├── docs/
+│   ├── zh-CN/                       # 简体中文文档
+│   ├── en/                          # 英文文档
+│   └── netns-r-cli-screenshot.png   # 两份 README 共用的运行截图
+├── src/                             # Rust 实现
+└── tests/integration.rs             # 基础集成测试
 ```
 
 ## 模块职责
@@ -30,7 +40,7 @@ netns-r/
 | `config.rs` | YAML 解析、基础验证、模板替换和服务列表选择 |
 | `env_check.rs` | 系统信息、权限、iproute2 和命名空间能力检查 |
 | `command.rs` | 系统命令执行、退出状态及 dry-run 输出 |
-| `netns.rs` | 网络空间、设备、地址、路由、NAT 和 DNS |
+| `netns.rs` | 命名空间、设备、地址、路由、NAT 和 DNS |
 | `supervisor.rs` | 服务子进程、状态检查和重启 |
 | `pidfile.rs` | PID、命名空间状态文件及异常恢复 |
 | `log_system.rs` | 终端和追加文件日志 |
@@ -66,7 +76,6 @@ flowchart TD
     network -. 创建失败 .-> failure([返回错误，可能留下资源])
     supervisor -. 启动或监控失败 .-> failure
 ```
-
 
 此图描述实际代码，不能理解为事务保证。环境检查和恢复发生在 dry-run 判断之前；网络或服务启动失败时的错误返回也可能绕过正常清理。
 
@@ -108,4 +117,4 @@ flowchart TD
 
 PID 文件记录主进程 PID，状态文件记录拟创建的命名空间名称。它们不是独占锁，也不记录资源完整配置。正常单次启动退出也会删除这两个文件，即使网络和服务仍然存在。
 
-当前恢复判断会把活跃实例的命名空间误判为残留，因此不支持重复启动。修复方向和其他运行限制见[已知问题](known-issues.md)。
+当前恢复判断会把活跃实例的命名空间误判为残留，因此不支持重复启动。修复方向和其他运行限制见[已知问题](known-issues.md)；运行和清理方法见[使用指南](usage.md)。

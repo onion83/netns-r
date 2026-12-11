@@ -37,4 +37,4 @@ build-runtime: build-builder
 help:
 	@echo "netns-r: build release check test clippy fmt fmt-check clean"
 	@echo "Docker: make build-builder|build-runtime PLATFORM=arm64|x86_64"
-	@echo "运行和清理方法见 docs/usage.md；验证边界见 docs/verification.md。"
+	@echo "运行和清理方法见 docs/zh-CN/usage.md（英文：docs/en/usage.md）；验证步骤见 docs/zh-CN/verification.md。"

@@ -1,4 +1,8 @@
+[English](../en/usage.md) | 简体中文
+
 # 使用指南
+
+本文介绍配置、命令行、运行和清理方法。程序的内部结构见[设计说明](design.md)，Linux 上的测试步骤见[验证指南](verification.md)。
 
 ## 1. 准备配置
 
@@ -11,8 +15,8 @@ cargo build --release --locked
 
 `conf/` 提供两份示例：
 
-- `config.example.simple.yaml`：最小 veth 示例，一个命名空间、一个 `sleep` 服务，不配置 NAT，可在隔离环境直接运行；
-- `config.example.full.yaml`：带注释的完整示例，raw-dev 模式、三个命名空间、默认网关/DNS/服务列表；设备名、地址和服务命令需按实际环境修改。
+- [`config.example.simple.yaml`](../../conf/config.example.simple.yaml)：最小 veth 示例，一个命名空间、一个 `sleep` 服务，不配置 NAT，可在隔离环境直接运行；
+- [`config.example.full.yaml`](../../conf/config.example.full.yaml)：带注释的完整示例，raw-dev 模式、三个命名空间、默认网关/DNS/服务列表；设备名、地址和服务命令需按实际环境修改。
 
 `conf/config.yaml` 是本地配置，不纳入 Git。若已有自己的配置，请保留并修改它，不要直接覆盖。程序默认寻找当前工作目录中的 `netns-r.yaml`；本文统一显式传入 `--config conf/config.yaml`。
 
@@ -90,7 +94,7 @@ service-list:
 | --- | --- |
 | `-c, --config <PATH>` | `netns-r.yaml` |
 | `-l, --log-level <LEVEL>` | 未指定时使用配置的日志级别 |
-| `--dry-run` | 输出计划命令；当前仍存在副作用，见已知问题 |
+| `--dry-run` | 输出计划命令；当前仍存在副作用，见[已知问题](known-issues.md) |
 | `--clean` | 按配置清理命名空间、进程、DNS 和相关网络资源 |
 | `--pidfile <PATH>` | `/run/netns-r.pid` |
 | `--statefile <PATH>` | `/run/netns-r.state` |

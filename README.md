@@ -1,8 +1,12 @@
+[English](README.en.md) | 简体中文
+
 # netns-r
 
 `netns-r` 是一个 Rust 编写的 Linux 网络命名空间管理工具，**用一份 YAML 配置，把网络出口、路由、DNS 和服务进程组织到各自独立的网络环境中**。
 
 适用于一台 Linux 主机连接多条运营商线路、运行多组网络探测服务，或搭建相互隔离的网络测试环境。
+
+![netns-r 在 raw-dev 模式下启动多个命名空间时的终端输出](docs/netns-r-cli-screenshot.png)
 
 ## 解决什么问题
 
@@ -29,7 +33,6 @@
 
 网络命名空间提供网络栈隔离，不提供完整的容器文件系统或权限隔离。多出口效果依赖正确的接口和路由配置，程序不负责自动选路、负载均衡或线路故障切换。
 
-
 ## 快速开始
 
 ```sh
@@ -40,10 +43,10 @@ cp conf/config.example.simple.yaml conf/config.yaml
 
 `conf/` 提供两份示例：
 
-- `config.example.simple.yaml`：最小示例，创建一个 veth 命名空间并启动 `sleep` 服务，不配置外网 NAT；
-- `config.example.full.yaml`：带注释的完整示例，使用 raw-dev 模式、多个命名空间、默认 DNS 和默认服务列表；其中的设备名、地址和服务命令需按实际环境修改。
+- [`config.example.simple.yaml`](conf/config.example.simple.yaml)：最小示例，创建一个 veth 命名空间并启动 `sleep` 服务，不配置外网 NAT；
+- [`config.example.full.yaml`](conf/config.example.full.yaml)：带注释的完整示例，使用 raw-dev 模式、多个命名空间、默认 DNS 和默认服务列表；其中的设备名、地址和服务命令需按实际环境修改。
 
-阅读[使用指南](docs/usage.md)，确认命名空间名和网段没有与现有环境冲突后，在隔离的 Linux 测试机运行：
+阅读[使用指南](docs/zh-CN/usage.md)，确认命名空间名和网段没有与现有环境冲突后，在隔离的 Linux 测试机运行：
 
 ```sh
 sudo ./target/release/netns-r --config conf/config.yaml
@@ -51,15 +54,15 @@ sudo ./target/release/netns-r --config conf/config.yaml
 
 简单示例只验证命名空间内部的网络配置。实际运行需要 root 和 iproute2；配置 NAT 时还需要 iptables，IPv6 NAT 需要 ip6tables。
 
-当前版本仍是原型：重复启动、失败回滚和 dry-run 存在已知问题。`--dry-run` 目前不保证无副作用；请勿把它用于生产环境的安全预检查。详见[已知问题](docs/known-issues.md)。
+当前版本仍是原型：重复启动、失败回滚和 dry-run 存在已知问题。`--dry-run` 目前不保证无副作用；请勿把它用于生产环境的安全预检查。详见[已知问题](docs/zh-CN/known-issues.md)。
 
 ## 文档
 
-- [使用指南](docs/usage.md)：配置、CLI、运行和清理；
-- [设计说明](docs/design.md)：模块、执行流程和资源生命周期；
-- [开发与验证](docs/verification.md)：本机检查和隔离 Linux 验证；
-- [已知问题与后续工作](docs/known-issues.md)：发布前需要完成的工作；
-- [更新历史](docs/history.md)：行为变化和整理记录。
+- [使用指南](docs/zh-CN/usage.md)：配置、CLI、运行和清理；
+- [设计说明](docs/zh-CN/design.md)：模块、执行流程和资源生命周期；
+- [开发与验证](docs/zh-CN/verification.md)：本机检查和隔离 Linux 验证；
+- [已知问题与后续工作](docs/zh-CN/known-issues.md)：发布前需要完成的工作；
+- [更新历史](docs/zh-CN/history.md)：行为变化和整理记录。
 
 ## 构建与验证
 
@@ -69,8 +72,8 @@ cargo clippy --all-targets --locked -- -D warnings
 cargo build --release --locked
 ```
 
-项目使用 `Cargo.lock` 锁定依赖。macOS 上的编译和基础测试不能替代 Linux 网络验证。Docker 构建入口见[开发文档](docs/verification.md)。
+项目使用 `Cargo.lock` 锁定依赖。macOS 上的编译和基础测试不能替代 Linux 网络验证。Docker 构建入口见[开发文档](docs/zh-CN/verification.md)。
 
 ## 许可证
 
-`Cargo.toml` 声明 MIT；独立许可证文件及版权声明尚待发布前确认。
+本项目采用 [MIT 许可证](LICENSE)：可以自由使用、修改、分发和商用，只需在副本中保留版权声明和许可声明。软件按原样提供，不附带任何担保。

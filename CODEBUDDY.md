@@ -4,7 +4,7 @@
 
 `netns-r` 是一个 Rust 编写的 Linux 网络命名空间管理工具：用一份 YAML 配置创建网络命名空间、配置接口/地址/路由/DNS/NAT，并在命名空间内启动和监控服务进程。它通过调用系统的 `ip`、`iptables`、`ip6tables`、`sysctl` 完成所有网络操作，不使用 netlink，也没有容器镜像或文件系统隔离。
 
-当前仍是原型，存在已知缺陷（见 `docs/known-issues.md`）。修改运行逻辑前先读该文件，不要把历史测试结果当作当前行为的验证证据。
+当前仍是原型，存在已知缺陷（见 `docs/zh-CN/known-issues.md`）。修改运行逻辑前先读该文件，不要把历史测试结果当作当前行为的验证证据。
 
 ## 常用命令
 
@@ -47,7 +47,7 @@ runtime 镜像默认进入 shell，不自动启动程序；两份示例配置位
 - 配置类测试读取 `conf/config.example.simple.yaml`，该文件缺失时会跳过而非失败；完整示例 `config.example.full.yaml` 没有测试覆盖。
 - 在 Linux 上，`test_environment_check` 会真实创建并删除 `test-netns-check` 命名空间，所以只能在隔离环境运行测试；在 macOS 上跳过。
 - `test_log_system` 使用固定路径 `/tmp/test-netns-r.log`，不要并行运行多个测试实例。
-- macOS 上编译和测试通过只说明代码可构建，不能替代 Linux 网络验证。验证步骤见 `docs/verification.md`。
+- macOS 上编译和测试通过只说明代码可构建，不能替代 Linux 网络验证。验证步骤见 `docs/zh-CN/verification.md`。
 - `cargo fmt --all -- --check` 目前因既有格式差异失败。除非任务要求格式化，不要运行 `cargo fmt`，否则会产生与任务无关的大范围 diff。
 
 ## 架构
@@ -121,11 +121,20 @@ PID 文件记录主进程 PID，状态文件记录拟创建的命名空间名。
 
 ## 文档
 
-- `docs/usage.md`：配置字段、CLI、运行和清理
-- `docs/design.md`：模块职责、执行流程图、资源生命周期
-- `docs/verification.md`：本机检查和隔离 Linux 验证步骤
-- `docs/known-issues.md`：发布前待修复问题清单
-- `docs/history.md`：行为变化记录
+文档为中英双语，两套内容必须保持同步：修改任一篇时，另一种语言的对应篇目要一起改。
+
+- 简体中文（默认入口）：`README.md` 和 `docs/zh-CN/*.md`
+- 英文：`README.en.md` 和 `docs/en/*.md`
+- 每篇文档顶部有语言切换链接；正文内的文档间链接保持同一语言，不要从中文篇目链到英文篇目
+- 截图在 `docs/netns-r-cli-screenshot.png`，不放进语言子目录，两份 README 都引用它
+
+各篇内容（中文路径，英文在 `docs/en/` 下的同名文件）：
+
+- `docs/zh-CN/usage.md`：配置字段、CLI、运行和清理
+- `docs/zh-CN/design.md`：模块职责、执行流程图、资源生命周期
+- `docs/zh-CN/verification.md`：本机检查和隔离 Linux 验证步骤
+- `docs/zh-CN/known-issues.md`：发布前待修复问题清单
+- `docs/zh-CN/history.md`：行为变化记录
 - `conf/config.example.simple.yaml`：最小 veth 示例（一个命名空间、一个 `sleep` 服务、无 NAT）
 - `conf/config.example.full.yaml`：带注释的完整示例（raw-dev 模式、三个命名空间、默认网关/DNS/服务列表），设备名和地址需按实际环境修改
 - `conf/config.yaml`：本地配置，已被 Git 忽略

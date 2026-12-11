@@ -1,91 +1,91 @@
-# 全局配置
+# 全局配置 (Global configuration)
 global:
-  # 是否开启supervisord进行进程守护
+  # 是否开启supervisord进行进程守护 (Whether to enable supervisord-style process supervision)
   supervisord:
-    # 是否开启
+    # 是否开启 (Enabled)
     enable: yes
-    # 检查间隔
+    # 检查间隔 (Check interval, in seconds)
     check-interval: 60
-  # 日志配置
+  # 日志配置 (Logging configuration)
   log:
-    # 日志级别
+    # 日志级别 (Log level)
     level: debug
-    # 日志路径
+    # 日志路径 (Log file path)
     path: "/tmp/netns-server.log"
 
-# 默认配置
+# 默认配置 (Defaults)
 default:
-  # 是否使用原始设备
-  # 如果使用原始设备，直通模式，直接使用原始设备（可以是物理网卡或者 lxc/docker中的 veth）, 不会创建nat，需要正确配置地址和网关
-  # 如果不使用原始设备, nat模式，则创建veth设备，会自动在主机/容器再次创建 veth-peer,不能和原始设备网卡在同一网段上
+  # 是否使用原始设备 (Whether to use raw devices)
+  # 如果使用原始设备，直通模式，直接使用原始设备（可以是物理网卡或者 lxc/docker中的 veth）, 不会创建nat，需要正确配置地址和网关 (With raw devices the program runs in passthrough mode: the existing device, for example a physical NIC or a veth inside LXC or Docker, is used directly; no NAT is created, so the address and gateway must be configured correctly)
+  # 如果不使用原始设备, nat模式，则创建veth设备，会自动在主机/容器再次创建 veth-peer,不能和原始设备网卡在同一网段上 (Without raw devices the program runs in NAT mode: a veth device is created and a veth peer is created automatically on the host or in the container; it must not share a subnet with the raw device)
   use-raw-dev: yes
 
-  # 出口网卡，方便多出口, 多路由
+  # 出口网卡，方便多出口, 多路由 (Outbound interface, for multiple uplinks and multiple routes)
   outbound-dev: eth0
 
-  # 网络配置
+  # 网络配置 (Network configuration)
   network:
-    # 默认ipv4网关
+    # 默认ipv4网关 (Default IPv4 gateway)
     ipv4-gateway: "192.168.11.1"
-    # 默认ipv6网关
+    # 默认ipv6网关 (Default IPv6 gateway)
     ipv6-gateway: "fd83:11::1"
 
-    # 默认 DNS 服务器
+    # 默认 DNS 服务器 (Default DNS servers)
     dns-servers:
     - 223.5.5.5
     - 119.29.29.29
     - 2400:3200::1
-  # 日志文件
+  # 日志文件 (Log file)
   log-file:
     path: "/tmp/netns-$(netns)-$(service).log"
 
-  # 服务列表
+  # 服务列表 (Service list)
   service-list:
-  # 服务名称
+  # 服务名称 (Service name)
   - name: dping-server
-    # 完整命令和参数
-    command: "/data/tools/swoole-cli /data/apps/dping/dping-server.php" # 日志文件路径 (可选)
-    # 日志文件路径,自动捕捉程序标准输出和标准错误输出
-    # 如果配置为  log-file: no
+    # 完整命令和参数 (Full command and arguments)
+    command: "/data/tools/swoole-cli /data/apps/dping/dping-server.php" # 日志文件路径 (可选) (log file path, optional)
+    # 日志文件路径,自动捕捉程序标准输出和标准错误输出 (Log file path; the standard output and standard error of the program are captured here)
+    # 如果配置为  log-file: no (If configured as log-file: no, logging to a file is disabled)
     log-file:
       path: "/tmp/netns-$(netns)-$(service).log"
-    # 环境变量 (service级别）
+    # 环境变量 (service级别） (Environment variables at the service level)
     env:
     - name: hello
       value: world
 
   - name: ping
-    # 完整命令和参数
+    # 完整命令和参数 (Full command and arguments)
     command: "ping 192.168.11.1 -c 10"
 
-# netns 容器列表
+# netns 容器列表 (List of netns containers)
 netns-list:
 
 - name: cmc
-  # 网络配置
+  # 网络配置 (Network configuration)
   network:
-    # 原始设备名称
+    # 原始设备名称 (Raw device name)
     raw-dev: eth-cmc
-    # veth设备名称 
+    # veth设备名称 (veth device name)
     #veth-dev: "veth-cmc"
-    # IPv4 地址
+    # IPv4 地址 (IPv4 address)
     ipv4-address: 192.168.11.41/24
-    # IPv4 网关(如果不设置，则使用全局配置 默认使用全局配置)
+    # IPv4 网关(如果不设置，则使用全局配置 默认使用全局配置) (IPv4 gateway; the global configuration is used if not set)
     ipv4-gateway: 192.168.11.1
-    # IPv6 地址
+    # IPv6 地址 (IPv6 address)
     ipv6-address: fd83:11::41/64
-    # IPv6 网关(如果不设置，则使用全局配置 默认使用全局配置)  
+    # IPv6 网关(如果不设置，则使用全局配置 默认使用全局配置) (IPv6 gateway; the global configuration is used if not set)
     ipv6-gateway: fd83:11::1
-    # 域名服务器(如果不设置，则 使用系统默认 /etc/resolv.conf)
-    # 如果设置 程序将会改写 /etc/netns/$ns/resolv.conf
+    # 域名服务器(如果不设置，则 使用系统默认 /etc/resolv.conf) (DNS servers; the system default /etc/resolv.conf is used if not set)
+    # 如果设置 程序将会改写 /etc/netns/$ns/resolv.conf (When set, the program rewrites /etc/netns/$ns/resolv.conf)
     dns-servers:
     - 211.138.240.100
     - 211.138.245.180
     - 2409:805c:2000:3000::1000
     - 2409:805c:2000:3001::1000
-  # 服务列表:  内容同 default.service-list
-  # 如果 key 不设置，则使用默认配置服务列表
-  # 如果 key 已设置，切换为当前配置的服务列表，如果当前配置的服务列表为空[]，则不启动任何服务
+  # 服务列表:  内容同 default.service-list (Service list, with the same content as default.service-list)
+  # 如果 key 不设置，则使用默认配置服务列表 (If the key is not set, the default service list is used)
+  # 如果 key 已设置，切换为当前配置的服务列表，如果当前配置的服务列表为空[]，则不启动任何服务 (If the key is set, the service list configured here is used instead; if it is empty, [], no services are started)
 
 - name: ctc
   network:

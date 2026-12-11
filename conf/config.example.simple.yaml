@@ -1,5 +1,5 @@
-# 隔离 Linux 测试环境示例；实际配置复制为 conf/config.yaml。
-# 未设置 outbound-dev，因此不创建 NAT，也不开启主机 IP 转发。
+# 隔离 Linux 测试环境示例；实际配置复制为 conf/config.yaml。(Example for an isolated Linux test environment; copy it to conf/config.yaml for actual use.)
+# 未设置 outbound-dev，因此不创建 NAT，也不开启主机 IP 转发。(outbound-dev is not set, so no NAT is created and host IP forwarding is not enabled.)
 global:
   supervisord:
     enable: true

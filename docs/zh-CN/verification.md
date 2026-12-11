@@ -1,4 +1,8 @@
+[English](../en/verification.md) | 简体中文
+
 # 开发与验证
+
+本文说明本机可以执行的检查，以及在隔离 Linux 环境验证程序的方法。已知缺陷见[已知问题](known-issues.md)。
 
 ## 本机检查
 
@@ -11,7 +15,7 @@ cargo clippy --all-targets --locked -- -D warnings
 cargo build --release --locked
 ```
 
-Makefile 提供 `build`、`release`、`test`、`check`、`clippy`、`fmt-check` 和 `help`。`fmt` 会修改源码，其他检查不会主动重排源码。
+Makefile 提供 `build`、`release`、`test`、`check`、`clippy`、`fmt-check` 和 `help` 目标。`fmt` 会修改源码，其他检查不会主动重排源码。
 
 现有 7 项集成测试覆盖示例配置读取、基础验证、模板变量、服务列表、命令执行、日志及环境检查入口。配置测试在示例不存在时会跳过；环境测试在非 Linux 平台跳过，在 Linux 检查返回错误时也不一定失败。绿色结果不等于完成网络或故障恢复验证。
 
@@ -21,7 +25,7 @@ Linux 下环境检查测试会尝试创建、删除 `test-netns-check`，因此�
 
 使用专用虚拟机或可丢弃的 Linux 容器，安装 iproute2 和所需网络工具。不要用生产命名空间或承载管理流量的网卡。
 
-使用仓库中的示例，而非本地生产配置：
+使用仓库中的示例 [`config.example.simple.yaml`](../../conf/config.example.simple.yaml)，而非本地生产配置：
 
 ```sh
 sudo ./target/release/netns-r --config conf/config.example.simple.yaml
@@ -43,7 +47,7 @@ sudo ip netns pids demo-ns
 
 ## Docker 构建
 
-两种架构的 builder/runtime Dockerfile 统一放在 `docker/`。构建上下文仍为项目根目录，`.dockerignore` 保留在根目录，Dockerfile 内的 `COPY` 源路径不变：
+两种架构的 builder/runtime Dockerfile 统一放在 [`docker/`](../../docker) 目录。构建上下文仍为项目根目录，`.dockerignore` 保留在根目录，Dockerfile 内的 `COPY` 源路径不变：
 
 ```sh
 make build-builder PLATFORM=arm64
@@ -55,7 +59,7 @@ make build-runtime PLATFORM=arm64
 
 runtime 默认进入 shell，不自动启动网络管理器；两份示例配置位于 `/etc/netns-r/config.example.simple.yaml` 和 `/etc/netns-r/config.example.full.yaml`。运行时应显式传入 `--config`。需要网络命名空间权限的容器运行由测试者在隔离环境配置，普通镜像构建阶段不执行此类检查。
 
-旧 shell 测试脚本已移除：它们存在路径失效、前台 supervisor 阻塞后续检查、管道掩盖失败等问题。原文件保留在 `prototype` 分支，不能作为当前自动化测试入口。
+旧 shell 测试脚本已移除：它们存在路径失效、前台 supervisor 阻塞后续检查、管道掩盖失败等问题。原文件保留在 [`prototype` 分支](https://github.com/onion83/netns-r/tree/prototype)，不能作为当前自动化测试入口。
 
 ## 本轮验证记录
 
